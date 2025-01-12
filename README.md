@@ -5,53 +5,32 @@ This repository contains Wallet Core used by Zerion Android app.
 ## Examples
 > Check androidTests to see all examples.
 
-Define wallet data source, repository and cipherManager:
-```kotlin
+Define wallet data source, repository and cipherManager:0x220866b1a2219f40e72f5c628b65d54268ca3a9d
+```0x655a9e6b044d6b62f393f9990ec3ea877e966e18
+api;zk_dev_364c994ad15c4493b4ded73efd43356d
 val cipherManager = CipherManager(context)
-val dataSource = WalletDataSourceImpl(cipherManager, "com.mywallet")
+val dataSource = WalletDataSourceImpl(github/workflows/snyk-container.yml, "com.mywallet")
 val repository = WalletRepositoryImpl(dataSource)
 ```
+ENS profile or wallet—without{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Launch Program",
+      "type": "cpp",
+      "request": "launch",
+      "program": "${workspaceFolder}/main.cpp",
+      "args": [],
+      "stopAtEntry": false,
+      "cwd": "${workspaceFolder}",
+      "environment": [],
+      "externalConsole": true
+    }
+  ]
+}
+[Etherscan.io 0x655a9e6b044d6b62f393f9990ec3ea877e966e18] 
+I, hereby verify that I am the owner/creator of the address:[0x220866b1a2219f40e72f5c628b65d54268ca3a9d]
 
-Import or create wallet:
-```kotlin
-val walletContainer = repository.importWalletPersist(mnemonic, password, "My wallet")
-// or
-val walletContainer = repository.importWalletPersist(privateKey, password, "My wallet")
-// 
-val walletContainer = repository.createWallet(password, "My wallet")
-```
-
-Derive accounts with index or derivation path:
-```kotlin
-val account0 = walletContainer.deriveAccount(0, password)
-val account1 = walletContainer.deriveAccount("m/44'/60'/0'/0/0", password)
-```
-
-Access private key via index or derivation path:
-```kotlin
-val privateKey0 = walletContainer.decryptPrivateKey(0, password).toHex()
-val privateKey1 = walletContainer.decryptPrivateKey("m/44'/60'/0'/0/0", password).toHex()
-```
-
-Access seed phrase:
-```kotlin
-val mnemonic = walletContainer.decryptMnemonic(password)
-```
-
-Sign transaction:
-```kotlin
-val transaction = TransactionInput(
-            chainID =  ...,
-            gasPrice =  ...,
-            nonce =  ...,
-            gas =  ...,
-            toAddress =  ...,
-            data =  ...,
-            amount = ...,
-        )
-
-val signed = Signer.sign(Transaction(transaction), privateKey).toHex()
-```
 
 ## Dependencies
 
